@@ -3634,6 +3634,22 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
     var a=e.target.closest('a[href*="wa.me/"]');if(a){a.href=arregla(a.href);cuenta('whatsapp');return}
     if(e.target.closest('a[href^="tel:"]'))cuenta('llamar');
   },true);
+  // Tráiler: cuántos lo empiezan a ver, llegan a la mitad, lo ven completo o abren el menú para guardarlo.
+  function cuentaTr(k){
+    try{(window.dataLayer=window.dataLayer||[]).push({event:'trailer_'+k,wa_origen:ads?'anuncio':'web',wa_pagina:location.pathname})}catch(e){}
+    try{var f=new FormData();f.append('p',location.pathname);f.append('a',ads?'1':'0');f.append('k','tr_'+k);navigator.sendBeacon&&navigator.sendBeacon('/contador-wa.php',f)}catch(e){}
+  }
+  function vigila(dlg){
+    var v=dlg.querySelector('video');if(!v||v.__mpTr)return;v.__mpTr=1;
+    var hecho={},descarga=false;
+    function una(k){if(!hecho[k]){hecho[k]=1;cuentaTr(k)}}
+    v.addEventListener('playing',function(){una('abre')});
+    v.addEventListener('timeupdate',function(){var d=v.duration;if(!d||!isFinite(d))return;var r=v.currentTime/d;if(r>=.5)una('mitad');if(r>=.95)una('completo')});
+    v.addEventListener('ended',function(){una('completo')});
+    v.addEventListener('contextmenu',function(){if(!descarga){descarga=true;cuentaTr('descarga')}});
+    dlg.addEventListener('close',function(){hecho={}});
+  }
+  [].forEach.call(document.querySelectorAll('dialog.trailer, dialog#trailer'),vigila);
   // Horario de llamadas (10:00 a 22:00, hora de España): dentro, el botón principal es llamar; fuera, WhatsApp.
   function pon(sel,txt){[].forEach.call(document.querySelectorAll(sel),function(el){el.textContent=txt})}
   function horario(){

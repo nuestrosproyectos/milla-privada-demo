@@ -1,12 +1,21 @@
 <?php
-// Contador anónimo de pulsaciones en los botones de WhatsApp y de Llamar de millaprivada.com.
+// Contador anónimo de millaprivada.com: pulsaciones en WhatsApp y Llamar, y visionado del tráiler.
 // No guarda IP, cookies ni datos personales: solo cuántas veces se pulsa, por día, página y origen.
-//   POST (lo envía la web al pulsar):  p=/madrid/lamborghini/  a=1 (viene de Google Ads) / 0  k=wa | tel
+//   POST (lo envía la web al pulsar):  p=/madrid/lamborghini/  a=1 (viene de Google Ads) / 0  k=wa | tel | tr_abre | tr_mitad | tr_completo | tr_descarga
 //   Ver resultados:                    /contador-wa.php?ver=QNk1nV8AwccEtzZZ
 header('Cache-Control: no-store');
 $CLAVE = 'QNk1nV8AwccEtzZZ';
 $dir = is_writable(dirname(__DIR__)) ? dirname(__DIR__) : __DIR__;
-$FICHEROS = ['whatsapp' => $dir . '/.contador-wa-millaprivada.json', 'llamar' => $dir . '/.contador-tel-millaprivada.json'];
+$FICHEROS = [
+    'whatsapp'            => $dir . '/.contador-wa-millaprivada.json',
+    'llamar'              => $dir . '/.contador-tel-millaprivada.json',
+    'trailer_empieza'     => $dir . '/.contador-tr-abre-millaprivada.json',
+    'trailer_mitad'       => $dir . '/.contador-tr-mitad-millaprivada.json',
+    'trailer_completo'    => $dir . '/.contador-tr-completo-millaprivada.json',
+    'trailer_intento_descarga' => $dir . '/.contador-tr-descarga-millaprivada.json',
+];
+$CLAVES_K = ['wa' => 'whatsapp', 'tel' => 'llamar', 'tr_abre' => 'trailer_empieza', 'tr_mitad' => 'trailer_mitad',
+             'tr_completo' => 'trailer_completo', 'tr_descarga' => 'trailer_intento_descarga'];
 
 if (($_GET['ver'] ?? '') === $CLAVE) {
     header('Content-Type: application/json; charset=utf-8');
@@ -31,7 +40,7 @@ $marcas[] = $ahora; @file_put_contents($lim, json_encode(array_values($marcas)),
 
 $p = preg_replace('~[^a-z0-9/\-]~', '', strtolower(substr((string)($_POST['p'] ?? '/'), 0, 80))) ?: '/';
 $origen = (($_POST['a'] ?? '0') === '1') ? 'anuncio' : 'web';
-$fich = (($_POST['k'] ?? 'wa') === 'tel') ? $FICHEROS['llamar'] : $FICHEROS['whatsapp'];
+$fich = $FICHEROS[$CLAVES_K[(string)($_POST['k'] ?? 'wa')] ?? 'whatsapp'];
 date_default_timezone_set('Europe/Madrid');
 $dia = date('Y-m-d');
 
