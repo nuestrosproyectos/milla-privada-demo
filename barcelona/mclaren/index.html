@@ -496,6 +496,44 @@ dialog.ficha[open]{animation:abrir .45s var(--ease)}
 @media (max-width:820px){body{padding-bottom:84px}}.barra .btn svg{width:17px;height:17px;flex:none}
 @media (max-width:820px){.barra{display:grid}}
 
+
+/* ---------- Llamada como acción principal (10:00-22:00) ---------- */
+.ico-tel{width:18px;height:18px;flex:none}
+.cta-horario{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;font:500 13px/1.4 var(--f-cuerpo);color:#cfc6b8}
+.cta-horario a{color:var(--crema);text-underline-offset:3px}
+.punto-vivo{width:8px;height:8px;border-radius:50%;background:#2fd160;box-shadow:0 0 0 0 rgba(47,209,96,.6);flex:none}
+@media (prefers-reduced-motion:no-preference){.punto-vivo{animation:vivo 2s ease-out infinite}}
+@keyframes vivo{0%{box-shadow:0 0 0 0 rgba(47,209,96,.55)}100%{box-shadow:0 0 0 9px rgba(47,209,96,0)}}
+.fuera-horario .punto-vivo{background:var(--gris);animation:none}
+.cta-solo-fuera{display:none!important}.fuera-horario .cta-solo-fuera{display:inline-flex!important}
+.fuera-horario .cta-solo-dentro{display:none!important}
+.cta-motivo{font:500 13px/1.45 var(--f-cuerpo);color:var(--crema);margin:2px 0 4px}
+.btn[data-cta-tel].btn-rojo{font-weight:700;box-shadow:0 8px 26px rgba(216,31,48,.45)}
+@media (prefers-reduced-motion:no-preference){.btn[data-cta-tel].btn-rojo{animation:latido-tel 2.4s ease-out infinite}}
+.tel-flota{position:fixed;right:18px;bottom:18px;z-index:71;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border-radius:999px;background:linear-gradient(180deg,#ff3347,#e81c30);border:1px solid #ff4a5c;color:#fff;text-decoration:none;box-shadow:0 10px 30px rgba(255,35,55,.45);transition:transform .2s}
+.tel-flota:hover{transform:translateY(-2px)}
+.tel-flota .ico-tel{width:24px;height:24px}
+.tel-flota span{display:flex;flex-direction:column;gap:3px;font:700 19px/1 var(--f-mono);letter-spacing:-.01em}
+.tel-flota small{font:600 10px/1 var(--f-rotulo);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+@media (prefers-reduced-motion:no-preference){.tel-flota{animation:latido-tel 2.4s ease-out infinite}}
+.fuera-horario .tel-flota{background:rgba(21,18,16,.92);border-color:var(--linea);box-shadow:none;animation:none}
+.wa-flota{bottom:92px!important;width:48px!important;height:48px!important;background:rgba(21,18,16,.92)!important;border:1px solid var(--linea)}
+.wa-flota svg{width:24px!important;height:24px!important}
+.fuera-horario .wa-flota{background:#d81f30!important}
+@media (max-width:820px){.tel-flota{display:none}}
+.barra{grid-template-columns:1fr auto!important}
+.barra .barra-wa{width:52px;padding:0}.barra .barra-wa .wa-txt{display:none}
+.fuera-horario .barra{grid-template-columns:auto 1fr!important}
+.fuera-horario .barra .barra-tel{background:rgba(12,10,9,.35);border-color:rgba(242,235,221,.35);box-shadow:none;animation:none;width:52px;padding:0}
+.fuera-horario .barra .barra-tel .tel-txt{display:none}
+.fuera-horario .barra .barra-wa{width:auto;padding:0 12px;background:var(--ambar);border-color:transparent}.fuera-horario .barra .barra-wa .wa-txt{display:inline}
+.ficha-tel{margin-bottom:10px}
+.tel-2l{display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1}.tel-2l b{font-weight:700}.tel-2l small{font:600 13px/1 var(--f-mono);opacity:.92}
+.ticket-acc .btn[data-cta-tel]{min-height:62px}
+.ticket .cta-motivo{color:#4a3d33}.ticket .btn-linea{color:var(--sala);border-color:rgba(21,18,16,.35);background:transparent}
+@media (max-width:820px){.ficha-info .ficha-tel{display:none}}
+@media (max-width:820px){.ficha-pie .btn{min-width:0!important;padding:0 16px}.ficha-pie #f-reservar-m{padding:0 14px;font-size:14px}}
+
 /* ---------- Movimiento: estados iniciales solo con JS ---------- */
 html.js [data-revelar]{opacity:0;transform:translateY(28px)}
 html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--retraso,0s)}
@@ -608,12 +646,14 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
     <div class="wrap">
       <nav class="migas" aria-label="Estás en"><a href="../../">Milla Privada</a> › <a href="../">Barcelona</a> › <span>McLaren</span></nav><p class="creditos-ini" id="creditos-ini">Milla Privada presenta</p>
       <h1 id="titulo-hero">Alquiler de McLaren en <em>Barcelona</em>.</h1>
-      <p class="hero-sub">2 McLaren disponibles desde 880 €/día, con IVA y 150 km diarios incluidos. Elige el tuyo, mira el precio al momento y resérvalo con un mensaje de WhatsApp.</p>
+      <p class="hero-sub">2 McLaren disponibles desde 880 €/día, con IVA y 150 km diarios incluidos. Elige el tuyo, mira el precio al momento y resérvalo con una llamada.</p>
       <div class="hero-ctas" id="hero-ctas">
-        <a class="btn btn-rojo" href="#flota">Elegir mi coche</a>
-        <a class="btn btn-linea" href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Escribir por WhatsApp</a>
+        <a class="btn btn-rojo tel-ciudad" data-cta-tel data-ciudad="barcelona" href="tel:+34933967471"><svg class="ico-tel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Llamar ahora · 933 967 471</a>
+        <a class="btn btn-rojo cta-solo-fuera" href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Escribir por WhatsApp</a>
+        <a class="btn btn-linea" href="#flota">Elegir mi coche</a>
       </div>
-      <p class="micro">IVA incluido · 150 km al día incluidos · Reserva por WhatsApp</p>
+      <p class="cta-horario"><span class="punto-vivo"></span><span data-horario>Te atendemos todos los días de 10:00 a 22:00</span><a class="cta-solo-dentro" href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener">¿Prefieres escribir? WhatsApp</a></p>
+      <p class="micro">IVA incluido · 150 km al día incluidos · Disponibilidad al momento por teléfono</p>
     </div>
   </div>
   <p class="hero-pie rotulo">Toma 01 · La colección</p>
@@ -745,8 +785,8 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
       </div>
     </div>
     <div class="tomas">
-      <div class="toma" data-revelar><p class="mono">TOMA 01</p><h3>Elige coche y días</h3><p>Calculas el precio exacto con IVA antes de escribirnos. Sin formularios largos.</p></div>
-      <div class="toma" data-revelar style="--retraso:.08s"><p class="mono">TOMA 02</p><h3>Lo cerramos por WhatsApp</h3><p>Te confirmamos disponibilidad, revisamos tu carnet y fijamos día, hora y lugar de entrega.</p></div>
+      <div class="toma" data-revelar><p class="mono">TOMA 01</p><h3>Elige coche y días</h3><p>Calculas el precio exacto con IVA antes de llamarnos. Sin formularios largos.</p></div>
+      <div class="toma" data-revelar style="--retraso:.08s"><p class="mono">TOMA 02</p><h3>Nos llamas y lo cerramos</h3><p>Al teléfono te confirmamos disponibilidad, revisamos tu carnet y fijamos día, hora y lugar de entrega. Si lo prefieres, también por WhatsApp.</p></div>
       <div class="toma" data-revelar style="--retraso:.16s"><p class="mono">TOMA 03</p><h3>Arranca</h3><p>Recoges el coche o te lo llevamos. Si quieres que te lo llevemos, te decimos el coste del traslado antes de confirmar.</p></div>
     </div>
     <div class="requisitos" data-revelar>
@@ -765,7 +805,7 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
         <p class="claqueta rotulo" data-revelar><i></i>Tu entrada</p>
         <h2 id="t-reserva" data-revelar>Calcula tu alquiler y <em>resérvalo</em>.</h2>
       </div>
-      <p data-revelar style="--retraso:.1s">No pagas nada ahora. Te escribimos por WhatsApp para confirmar que el coche está libre en tus fechas.</p>
+      <p data-revelar style="--retraso:.1s">No pagas nada ahora. Llámanos y te confirmamos en el momento si el coche está libre en tus fechas.</p>
     </div>
     <div class="entrada-grid">
       <form class="campos" id="form-entrada" novalidate>
@@ -802,8 +842,9 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
           <div><dt>Traslado</dt><dd>Te lo presupuestamos</dd></div>
         </dl>
         <div class="ticket-acc">
-          <a class="btn btn-rojo" id="t-wa" href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Reservar por WhatsApp</a>
-          <a class="btn btn-linea tel-ciudad" data-ciudad="barcelona" href="tel:+34933967471">Llamar al 933 967 471</a>
+          <a class="btn btn-rojo tel-ciudad" data-cta-tel data-ciudad="barcelona" href="tel:+34933967471"><svg class="ico-tel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="tel-2l"><b>Llamar para reservar</b><small>933 967 471</small></span></a>
+          <p class="cta-motivo" data-horario-motivo>Te confirmamos la disponibilidad en el momento. Te atendemos todos los días de 10:00 a 22:00.</p>
+          <a class="btn btn-linea" data-cta-wa id="t-wa" href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Reservar por WhatsApp</a>
           <p class="micro">Sin pagos por adelantado en la web.</p>
         </div>
       </div>
@@ -887,7 +928,8 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
     </div></div>
     <h2 id="t-final">Tu película empieza <em>al arrancar</em>.</h2>
     <a class="final-tel tel-ciudad" data-ciudad="barcelona" href="tel:+34933967471">933 967 471</a>
-    <div class="hero-ctas"><a class="btn btn-rojo" href="#reserva">Calcular mi alquiler</a><a class="btn btn-linea" href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
+    <div class="hero-ctas"><a class="btn btn-rojo tel-ciudad" data-cta-tel data-ciudad="barcelona" href="tel:+34933967471"><svg class="ico-tel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Llamar ahora</a><a class="btn btn-linea" href="#reserva">Calcular mi alquiler</a><a class="btn btn-linea" data-cta-wa href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a></div>
+    <p class="cta-horario" style="justify-content:center"><span class="punto-vivo"></span><span data-horario>Te atendemos todos los días de 10:00 a 22:00</span></p>
   </div>
 </section>
 <section class="contacto" id="contacto" aria-labelledby="t-contacto">
@@ -922,14 +964,14 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
       <img src="../../media/marca/milla-privada-principal-oscuro.svg?v=6cd6921e" alt="Milla Privada" width="141" height="60" loading="lazy">
       <p>Milla Privada alquila superdeportivos y coches de lujo en Barcelona. No somos concesionario oficial de ninguna marca: los nombres y logotipos pertenecen a sus titulares. Precios por día con IVA incluido; el traslado del vehículo se presupuesta aparte. Las escenas de Barcelona están recreadas con IA a partir de fotos reales de nuestra flota.</p>
       <p>© <span id="anio">2026</span> Milla Privada · También en <a href="../../madrid/">Madrid</a> y <a href="../../palma/">Mallorca</a> · <a href="../../rutas/">Rutas en superdeportivo</a> · <a href="mailto:reservas@millaprivada.com">reservas@millaprivada.com</a> · <a href="../../aviso-legal/">Aviso legal</a> · <a href="../../politica-privacidad/">Privacidad</a> · <a href="../../politica-cookies/">Cookies</a></p>
-      <p class="aviso-oficial">Solo atendemos reservas desde el WhatsApp <a href="https://wa.me/34629493217">+34 629 493 217</a> y el email reservas@millaprivada.com. Nunca te pediremos pagar en otra cuenta ni los datos de tu tarjeta por WhatsApp.</p>
+      <p class="aviso-oficial">Solo atendemos reservas en el teléfono <a class="tel-ciudad" data-ciudad="barcelona" href="tel:+34933967471">933 967 471</a>, el WhatsApp <a href="https://wa.me/34629493217">+34 629 493 217</a> y el email reservas@millaprivada.com. Nunca te pediremos pagar en otra cuenta ni los datos de tu tarjeta por WhatsApp.</p>
     </div>
   </div>
 </footer>
 
 <div class="barra" id="barra">
-  <a class="btn barra-tel tel-ciudad" data-ciudad="barcelona" href="tel:+34933967471" aria-label="Llamar al 933 967 471"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>933 967 471</a>
-  <a class="btn btn-linea" href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+  <a class="btn barra-tel tel-ciudad" data-ciudad="barcelona" href="tel:+34933967471" aria-label="Llamar al 933 967 471"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="tel-txt">Llamar ahora · 933 967 471</span></a>
+  <a class="btn btn-linea barra-wa" href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span class="wa-txt">WhatsApp</span></a>
 </div>
 
 <dialog class="trailer" id="trailer" aria-label="Tráiler de Milla Privada">
@@ -956,12 +998,14 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
       <div class="ficha-specs" id="f-specs"></div>
       <table class="tarifas" id="f-tarifas"></table>
       <p class="micro" id="f-notas"></p>
-      <a class="btn btn-rojo" id="f-reservar" href="#reserva">Calcular y reservar este coche</a>
+      <a class="btn btn-rojo tel-ciudad ficha-tel" data-cta-tel data-ciudad="barcelona" href="tel:+34933967471"><svg class="ico-tel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Llamar por este coche · 933 967 471</a>
+      <a class="btn btn-linea" id="f-reservar" href="#reserva">Calcular y reservar este coche</a>
     </div>
   </div>
   <div class="ficha-pie">
     <p class="ficha-pie-precio"><small id="fp-et">Desde</small><strong id="fp-precio"></strong><span id="fp-ud">por día · IVA incluido</span></p>
-    <a class="btn btn-rojo" id="f-reservar-m" href="#reserva">Reservar</a>
+    <a class="btn btn-rojo tel-ciudad" data-cta-tel data-ciudad="barcelona" href="tel:+34933967471"><svg class="ico-tel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Llamar</a>
+    <a class="btn btn-linea" id="f-reservar-m" href="#reserva">Reservar</a>
   </div>
 </dialog>
 
@@ -1602,6 +1646,7 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
   }
 })();
 </script>
+<a class="tel-flota tel-ciudad" data-ciudad="barcelona" href="tel:+34933967471" aria-label="Llamar al 933 967 471"><svg class="ico-tel" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><small data-horario-corto>Llámanos · 10:00 a 22:00</small>933 967 471</span></a>
 <a class="wa-flota" href="https://wa.me/34629493217?text=Hola%20Milla%20Privada%2C%20quiero%20alquilar%20un%20McLaren%20en%20Barcelona." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 <script>
 (function(){
@@ -1662,11 +1707,29 @@ html.js [data-revelar].visto{opacity:1;transform:none;transition:opacity .9s var
     resto.push('text='+encodeURIComponent(txt));
     return base+'?'+resto.join('&');
   }
-  function cuenta(){
-    try{(window.dataLayer=window.dataLayer||[]).push({event:'clic_whatsapp',wa_origen:ads?'anuncio':'web',wa_pagina:location.pathname})}catch(e){}
-    try{var f=new FormData();f.append('p',location.pathname);f.append('a',ads?'1':'0');navigator.sendBeacon&&navigator.sendBeacon('/contador-wa.php',f)}catch(e){}
+  function cuenta(tipo){
+    tipo=tipo||'whatsapp';
+    try{(window.dataLayer=window.dataLayer||[]).push({event:tipo==='llamar'?'clic_llamar':'clic_whatsapp',wa_origen:ads?'anuncio':'web',wa_pagina:location.pathname})}catch(e){}
+    try{var f=new FormData();f.append('p',location.pathname);f.append('a',ads?'1':'0');f.append('k',tipo==='llamar'?'tel':'wa');navigator.sendBeacon&&navigator.sendBeacon('/contador-wa.php',f)}catch(e){}
   }
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a){a.href=arregla(a.href);cuenta()}},true);
+  document.addEventListener('click',function(e){
+    if(!e.target.closest)return;
+    var a=e.target.closest('a[href*="wa.me/"]');if(a){a.href=arregla(a.href);cuenta('whatsapp');return}
+    if(e.target.closest('a[href^="tel:"]'))cuenta('llamar');
+  },true);
+  // Horario de llamadas (10:00 a 22:00, hora de España): dentro, el botón principal es llamar; fuera, WhatsApp.
+  function pon(sel,txt){[].forEach.call(document.querySelectorAll(sel),function(el){el.textContent=txt})}
+  function horario(){
+    var h;try{h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Europe/Madrid'}).format(new Date())%24}catch(e){h=new Date().getHours()}
+    var dentro=h>=10&&h<22;
+    document.documentElement.classList.toggle('fuera-horario',!dentro);
+    [].forEach.call(document.querySelectorAll('[data-cta-tel]'),function(a){a.classList.toggle('btn-rojo',dentro);a.classList.toggle('btn-linea',!dentro)});
+    [].forEach.call(document.querySelectorAll('[data-cta-wa]'),function(a){a.classList.toggle('btn-rojo',!dentro);a.classList.toggle('btn-linea',dentro)});
+    pon('[data-horario]',dentro?'Te atendemos ahora · todos los días de 10:00 a 22:00':'Ahora estamos fuera de horario (de 10:00 a 22:00). Escríbenos por WhatsApp y te llamamos.');
+    pon('[data-horario-motivo]',dentro?'Te confirmamos la disponibilidad en el momento. Te atendemos todos los días de 10:00 a 22:00.':'Fuera de horario: escríbenos por WhatsApp y te llamamos a partir de las 10:00.');
+    pon('[data-horario-corto]',dentro?'Llámanos · 10:00 a 22:00':'Abrimos a las 10:00');
+  }
+  horario();setInterval(horario,300000);
   var abrir=window.open;
   window.open=function(u){var a=[].slice.call(arguments);if(typeof u==='string'&&u.indexOf('wa.me/')>-1){a[0]=arregla(u);cuenta()}return abrir.apply(window,a)};
 })();

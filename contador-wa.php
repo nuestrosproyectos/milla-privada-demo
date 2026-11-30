@@ -1,19 +1,23 @@
 <?php
-// Contador anónimo de pulsaciones en los botones de WhatsApp de millaprivada.com.
+// Contador anónimo de pulsaciones en los botones de WhatsApp y de Llamar de millaprivada.com.
 // No guarda IP, cookies ni datos personales: solo cuántas veces se pulsa, por día, página y origen.
-//   POST (lo envía la web al pulsar):  p=/madrid/lamborghini/  a=1 (viene de Google Ads) / 0
+//   POST (lo envía la web al pulsar):  p=/madrid/lamborghini/  a=1 (viene de Google Ads) / 0  k=wa | tel
 //   Ver resultados:                    /contador-wa.php?ver=QNk1nV8AwccEtzZZ
 header('Cache-Control: no-store');
 $CLAVE = 'QNk1nV8AwccEtzZZ';
 $dir = is_writable(dirname(__DIR__)) ? dirname(__DIR__) : __DIR__;
-$fich = $dir . '/.contador-wa-millaprivada.json';
+$FICHEROS = ['whatsapp' => $dir . '/.contador-wa-millaprivada.json', 'llamar' => $dir . '/.contador-tel-millaprivada.json'];
 
 if (($_GET['ver'] ?? '') === $CLAVE) {
     header('Content-Type: application/json; charset=utf-8');
-    $d = @json_decode((string)@file_get_contents($fich), true) ?: [];
-    $tot = ['total' => 0, 'anuncio' => 0, 'web' => 0];
-    foreach ($d as $dia => $o) foreach ($o as $origen => $pags) foreach ($pags as $n) { $tot['total'] += $n; $tot[$origen] += $n; }
-    echo json_encode(['resumen' => $tot, 'por_dia' => $d], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $salida = [];
+    foreach ($FICHEROS as $tipo => $fich) {
+        $d = @json_decode((string)@file_get_contents($fich), true) ?: [];
+        $tot = ['total' => 0, 'anuncio' => 0, 'web' => 0];
+        foreach ($d as $dia => $o) foreach ($o as $origen => $pags) foreach ($pags as $n) { $tot['total'] += $n; $tot[$origen] += $n; }
+        $salida[$tipo] = ['resumen' => $tot, 'por_dia' => $d];
+    }
+    echo json_encode($salida, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(404); exit; }
@@ -27,6 +31,7 @@ $marcas[] = $ahora; @file_put_contents($lim, json_encode(array_values($marcas)),
 
 $p = preg_replace('~[^a-z0-9/\-]~', '', strtolower(substr((string)($_POST['p'] ?? '/'), 0, 80))) ?: '/';
 $origen = (($_POST['a'] ?? '0') === '1') ? 'anuncio' : 'web';
+$fich = (($_POST['k'] ?? 'wa') === 'tel') ? $FICHEROS['llamar'] : $FICHEROS['whatsapp'];
 date_default_timezone_set('Europe/Madrid');
 $dia = date('Y-m-d');
 
