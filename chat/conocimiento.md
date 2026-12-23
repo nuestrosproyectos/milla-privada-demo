@@ -195,7 +195,7 @@ Rutas en superdeportivo por Madrid | Milla Privada
  Rutas en superdeportivo por Madrid .
  De la Milla de Oro a los puertos de la Sierra Norte. Seis rutas guiadas con instructor, gasolina incluida y sin fianza.
  6 rutas Desde 130 € Gasolina incluida Instructor a tu lado 
- Ver las rutas Ver trailer · 2:30 WhatsApp 
+ Ver las rutas Ver trailer · 2:30 Ver la flota · 3:55 WhatsApp 
  Gasolina Incluida en todas las rutas 
  Instructor Te acompaña y te guía 
  Sin fianza No hay depósito de garantía 
@@ -224,6 +224,7 @@ Rutas en superdeportivo por Madrid | Milla Privada
  Cibeles
  Nuevos Ministerios
  Acompañante: +20 € por persona · Coche lanzadera: +50 € · 26 coches para elegir
+ En Ferrari, desde 265 € · En Lamborghini, desde 320 € 
  Mejor momento: Al caer la tarde, cuando se encienden las luces de la ciudad. 
  Reservar esta ruta 
  02 
@@ -243,6 +244,7 @@ Rutas en superdeportivo por Madrid | Milla Privada
  Carretera de El Pardo
  Puerta de Hierro
  Acompañante: +20 € por persona · Coche lanzadera: +50 € · 26 coches para elegir
+ En Ferrari, desde 265 € · En Lamborghini, desde 320 € 
  Mejor momento: A primera hora o al atardecer, con la luz baja sobre el monte. 
  Reservar esta ruta 
  03 
@@ -265,6 +267,7 @@ Rutas en superdeportivo por Madrid | Milla Privada
  Las Rozas
  Pozuelo de Alarcón
  Acompañante: +30 € por persona · Coche lanzadera: +100 € · 26 coches para elegir
+ En Ferrari, desde 685 € · En Lamborghini, desde 830 € 
  Mejor momento: Por la mañana, con la carretera despejada. 
  Reservar esta ruta 
  04 
@@ -287,6 +290,7 @@ Rutas en superdeportivo por Madrid | Milla Privada
  El Molar
  Autovía A-1
  Acompañante: +40 € por persona · Coche lanzadera: +150 € · 26 coches para elegir
+ En Ferrari, desde 1.080 € · En Lamborghini, desde 1.215 € 
  Mejor momento: En primavera u otoño, con el bosque en su mejor momento. 
  Reservar esta ruta 
  05 
@@ -308,6 +312,7 @@ Rutas en superdeportivo por Madrid | Milla Privada
  San Ildefonso
  Segovia y su Acueducto (comida: cochinillo)
  Comida en restaurante incluida. Acompañante: +100 € por persona · Coche lanzadera: +200 € · 26 coches para elegir
+ En Ferrari, desde 1.295 € · En Lamborghini, desde 1.585 € 
  Mejor momento: Un día despejado, para ver la sierra de punta a punta. 
  Reservar esta ruta 
  06 
@@ -327,6 +332,7 @@ Rutas en superdeportivo por Madrid | Milla Privada
  Puerto de la Puebla
  Embalse de El Atazar (comida incluida)
  Comida en restaurante incluida. Acompañante: +120 € por persona · Coche lanzadera: +200 € · 26 coches para elegir
+ En Ferrari, desde 1.400 € · En Lamborghini, desde 1.720 € 
  Mejor momento: De mayo a octubre, con los puertos sin nieve. 
  Reservar esta ruta 
  Imágenes recreadas con IA a partir de fotos reales de nuestros coches.
@@ -350,6 +356,8 @@ Rutas en superdeportivo por Madrid | Milla Privada
  IVA incluido · Sin fianza · Te confirmamos hora y punto de salida 
  Lo que necesitas saber
  Antes de arrancar .
+ ¿Cuánto cuesta conducir un Lamborghini o un Ferrari por carretera en Madrid?
+ En Lamborghini, desde 320 € con el Huracán LP 610. En Ferrari, desde 265 € con el 488 Spider. Son los precios de las rutas Madrid Centro y El Pardo, de 33 km y 1 hora. Conduces tú, con un instructor que te acompaña. El IVA y la gasolina están incluidos y no hay que dejar fianza.
  ¿Qué necesito para hacer una ruta?
  Tener 25 años o más y carnet de conducir en vigor. Tras reservar nos envías tu DNI y tu carnet, y el día de la ruta los enseñas antes de subir al coche.
  ¿Voy solo con el coche?
@@ -386,12 +394,12 @@ Precio total = precio del coche en esa ruta + acompañantes × precio por acompa
 
 # Rutas guiadas en superdeportivo · Mallorca (https://millaprivada.com/rutas/palma/)
 
-Rutas en superdeportivo por Mallorca | Milla Privada 
+Rutas en Ferrari y Lamborghini por la Tramuntana, Mallorca | Milla Privada 
  Milla Privada · Rutas
  Rutas en superdeportivo por Mallorca .
  Del Paseo Marítimo de Palma a la Serra de Tramuntana. Cuatro rutas guiadas con instructor, gasolina incluida y sin fianza.
  4 rutas Desde 105 € Gasolina incluida Instructor a tu lado 
- Ver las rutas Ver trailer · 2:20 WhatsApp 
+ Ver las rutas Ver trailer · 2:20 Ver la flota · 3:55 WhatsApp 
  Gasolina Incluida en todas las rutas 
  Instructor Te acompaña y te guía 
  Sin fianza No hay depósito de garantía 
@@ -417,6 +425,7 @@ Rutas en superdeportivo por Mallorca | Milla Privada
  Punta des Grells
  Castillo de Bellver
  Acompañante: +20 € por persona · Coche lanzadera: +50 € · 26 coches para elegir
+ En Ferrari, desde 190 € · En Lamborghini, desde 225 € 
  Mejor momento: Al atardecer, cuando la Catedral se tiñe de dorado. 
  Reservar esta ruta 
  02 
@@ -427,7 +436,7 @@ Rutas en superdeportivo por Mallorca | Milla Privada
  Ruta 02 · Mallorca
  Tramuntana Oeste
  Terrazas, calas y miradores sobre el mar
- Por la costa oeste de la Tramuntana: Esporles, las terrazas de Banyalbufar, Estellencs y el mirador de Ricardo Roca, colgado sobre el Mediterráneo, hasta llegar a Andratx.
+ Por la costa oeste de la Tramuntana, siguiendo la carretera Ma-10: Esporles, las terrazas de Banyalbufar, Estellencs y el mirador de Ricardo Roca, colgado sobre el Mediterráneo, hasta llegar a Andratx.
  90 km Recorrido 
  2 horas Duración 
  310 € Desde 
@@ -437,6 +446,7 @@ Rutas en superdeportivo por Mallorca | Milla Privada
  Mirador de Ricardo Roca
  Andratx
  Acompañante: +40 € por persona · Coche lanzadera: +120 € · 26 coches para elegir
+ En Ferrari, desde 685 € · En Lamborghini, desde 830 € 
  Mejor momento: En la última hora de sol, con el mar a contraluz. 
  Reservar esta ruta 
  03 
@@ -447,7 +457,7 @@ Rutas en superdeportivo por Mallorca | Milla Privada
  Ruta 03 · Mallorca
  Tramuntana Norte
  Alcúdia, Pollença, Sóller y Fornalutx
- De Palma a las murallas de Alcúdia, la carretera de la bahía hasta Pollença y, ya en la montaña, Sóller y Fornalutx, uno de los pueblos más bonitos de España.
+ De Palma a las murallas de Alcúdia, la carretera de la bahía hasta Pollença y, ya en la montaña por la carretera Ma-10, Sóller y Fornalutx, uno de los pueblos más bonitos de España.
  150 km Recorrido 
  3 horas Duración 
  465 € Desde 
@@ -459,6 +469,7 @@ Rutas en superdeportivo por Mallorca | Milla Privada
  Fornalutx
  Regreso a Palma
  Acompañante: +60 € por persona · Coche lanzadera: +160 € · 25 coches para elegir
+ En Ferrari, desde 1.095 € · En Lamborghini, desde 1.335 € 
  Mejor momento: Por la mañana, para llegar a Sóller a la hora de comer. 
  Reservar esta ruta 
  04 
@@ -469,7 +480,7 @@ Rutas en superdeportivo por Mallorca | Milla Privada
  Ruta 04 · Mallorca
  Serra de Tramuntana completa
  La Serra de Tramuntana de punta a punta
- Cuatro horas por la Serra de Tramuntana, Patrimonio de la Humanidad: Alcúdia, Pollença, el santuario de Lluc, Sóller, Deià, Valldemossa y Esporles hasta Andratx. La ruta definitiva de Mallorca.
+ Cuatro horas por la carretera Ma-10 y la Serra de Tramuntana, Patrimonio de la Humanidad: Alcúdia, Pollença, el santuario de Lluc, Sóller, Deià, Valldemossa y Esporles hasta Andratx. La ruta definitiva de Mallorca.
  213 km Recorrido 
  4 horas Duración 
  600 € Desde 
@@ -482,6 +493,7 @@ Rutas en superdeportivo por Mallorca | Milla Privada
  Esporles
  Andratx
  Acompañante: +120 € por persona · Coche lanzadera: +250 € · 26 coches para elegir
+ En Ferrari, desde 1.490 € · En Lamborghini, desde 1.835 € 
  Mejor momento: En primavera u otoño, con temperaturas suaves. 
  Reservar esta ruta 
  Imágenes recreadas con IA a partir de fotos reales de nuestros coches.
@@ -505,6 +517,8 @@ Rutas en superdeportivo por Mallorca | Milla Privada
  IVA incluido · Sin fianza · Te confirmamos hora y punto de salida 
  Lo que necesitas saber
  Antes de arrancar .
+ ¿Puedo conducir un Ferrari o un Lamborghini por la Serra de Tramuntana?
+ Sí. Hay tres rutas guiadas por la Tramuntana, de 2 a 4 horas, que pasan por la carretera Ma-10. Conduces tú, con un instructor que te acompaña. Tramuntana Oeste (90 km, 2 horas) cuesta desde 685 € en Ferrari y desde 830 € en Lamborghini. La Serra de Tramuntana completa (213 km, 4 horas), desde 1.490 € y desde 1.835 €. El IVA y la gasolina están incluidos y no hay que dejar fianza.
  ¿Qué necesito para hacer una ruta?
  Tener 25 años o más y carnet de conducir en vigor. Tras reservar nos envías tu DNI y tu carnet, y el día de la ruta los enseñas antes de subir al coche.
  ¿Voy solo con el coche?
