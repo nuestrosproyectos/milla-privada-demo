@@ -242,6 +242,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--gris) 50%),l
 @media (max-width:700px){.prov{grid-template-columns:1fr}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://millaprivada.com/en/#organizacion", "name": "Milla Privada", "url": "https://millaprivada.com/en/", "logo": "https://millaprivada.com/media/marca/milla-privada-principal-claro.png?v=530918a5", "email": "reservas@millaprivada.com", "contactPoint": {"@type": "ContactPoint", "contactType": "reservations", "telephone": "+34629493217", "availableLanguage": ["es", "en"]}}, {"@type": "WebSite", "@id": "https://millaprivada.com/en/#web", "name": "Milla Privada", "url": "https://millaprivada.com/en/", "inLanguage": "es-ES", "publisher": {"@id": "https://millaprivada.com/en/#organizacion"}}]}</script><link rel="alternate" hreflang="es" href="https://millaprivada.com/">
 <link rel="alternate" hreflang="en" href="https://millaprivada.com/en/">
+<link rel="alternate" hreflang="pt" href="https://millaprivada.com/pt/">
 <link rel="alternate" hreflang="x-default" href="https://millaprivada.com/">
 <style>.idioma{display:inline-flex;align-items:center;font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;color:inherit;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 10px;margin:0 10px 0 6px;opacity:.85;white-space:nowrap}.idioma:hover{opacity:1;border-color:currentColor}</style>
 </head><body><header class="cab" id="cab"><div class="wrap cab-in">
@@ -323,7 +324,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--gris) 50%),l
     var i=u.indexOf('?'),base=i<0?u:u.slice(0,i),qs=i<0?'':u.slice(i+1),txt=null,resto=[];
     qs.split('&').forEach(function(kv){if(!kv)return;if(kv.indexOf('text=')===0){try{txt=decodeURIComponent(kv.slice(5).replace(/\+/g,' '))}catch(e){txt=kv.slice(5)}}else resto.push(kv)});
     if(!txt)txt=porDefecto();
-    if(ads)txt=txt.replace(/^Hi\b/,'Hello');
+    if(ads)txt=txt.replace(/^Hi(?![a-z])/,'Hello');
     resto.push('text='+encodeURIComponent(txt));
     return base+'?'+resto.join('&');
   }
