@@ -49,7 +49,7 @@ function clave(string $fuera): ?string
 
 $CLAVE = clave($FUERA);
 if (isset($_GET['estado'])) {
-    header('Cache-Control: public, max-age=300');
+    header('Cache-Control: public, max-age=60');
     responder(['activo' => $CLAVE !== null && is_file(__DIR__ . '/vendor/autoload.php')]);
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') responder(['ok' => false], 405);
