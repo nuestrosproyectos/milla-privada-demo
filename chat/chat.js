@@ -109,7 +109,7 @@
 
     function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function formato(s) {
-      var h = esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      var h = esc(s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^\s*[-•*]\s+/gm, '').replace(/^#+\s*/gm, ''));
       h = h.replace(/\[([^\]]+)\]\((https:\/\/(?:millaprivada\.com|wa\.me)\/[^\s)]*)\)/g, '<a href="$2">$1</a>');
       return h.replace(/(^|[\s(])(https:\/\/(?:millaprivada\.com|wa\.me)\/[^\s<)]*[^\s<).,;:!?])/g, '$1<a href="$2">$2</a>');
     }
@@ -136,6 +136,24 @@
     function anotar(m) { st.h = st.h || []; st.h.push(m); guardar(st); }
 
     var ocupado = false;
+    // Las respuestas llegan como varios mensajes cortos, con una pausa de "escribiendo…" entre ellos
+    function trozos(t) { return String(t).split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4); }
+    function final(d) {
+      (d.acciones || []).forEach(function (a) { if (a.tipo === 'whatsapp') { botonWA(a.url, T.wa); anotar({ r: 'wa', u: a.url }); } });
+      if (d.reserva && !st.reservado) { st.reservado = 1; contar('chat_res'); }
+      guardar(st);
+    }
+    function poco(lista, d) {
+      return new Promise(function (ok) {
+        var i = 0;
+        (function sig() {
+          burbuja('el', formato(lista[i])); i++;
+          if (i >= lista.length) { final(d); return ok(); }
+          var e = burbuja('el esc', T.esc);
+          setTimeout(function () { e.remove(); sig(); }, Math.min(2200, 700 + lista[i].length * 12));
+        })();
+      });
+    }
     function enviar(txt) {
       txt = (txt || '').trim(); if (!txt || ocupado) return;
       ocupado = true; btn.disabled = true; chips.innerHTML = '';
@@ -149,7 +167,7 @@
         .then(function (d) {
           e.remove();
           if (d.id) st.id = d.id;
-          if (d.ok) { burbuja('el', formato(d.texto)); anotar({ r: 'a', t: d.texto }); }
+          if (d.ok) { trozos(d.texto).forEach(function (t) { anotar({ r: 'a', t: t }); }); return poco(trozos(d.texto), d); }
           else {
             var m = d.error === 'demasiados' ? T.lim : d.error === 'largo' ? T.largo : d.error === 'red' ? T.red : T.err;
             if (d.reserva) m = T.okr;
@@ -157,9 +175,7 @@
             if (!d.reserva && d.error !== 'red') { botonWA(WA, T.waf); }
             if (d.error !== 'red' && d.error !== 'demasiados') { st.h.pop(); }
           }
-          (d.acciones || []).forEach(function (a) { if (a.tipo === 'whatsapp') { botonWA(a.url, T.wa); anotar({ r: 'wa', u: a.url }); } });
-          if (d.reserva && !st.reservado) { st.reservado = 1; contar('chat_res'); }
-          guardar(st);
+          final(d);
         })
         .catch(function () { e.remove(); burbuja('el', esc(T.red)); })
         .then(function () { ocupado = false; btn.disabled = false; });
