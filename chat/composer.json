@@ -1,0 +1,10 @@
+{
+    "name": "millaprivada/chat",
+    "description": "Chat comercial de Milla Privada",
+    "require": {
+        "php": ">=8.1",
+        "anthropic-ai/sdk": "^1.25",
+        "guzzlehttp/guzzle": "^7.9"
+    },
+    "config": { "optimize-autoloader": true }
+}

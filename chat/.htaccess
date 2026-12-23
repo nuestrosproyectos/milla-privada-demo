@@ -1,0 +1,5 @@
+# Solo chat.php y chat.js son públicos. La librería y los datos no se pueden descargar.
+Options -Indexes
+<FilesMatch "^(conocimiento\.md|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
