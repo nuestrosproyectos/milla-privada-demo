@@ -1,7 +1,7 @@
 <?php
 // Contador anónimo de millaprivada.com: pulsaciones en WhatsApp y Llamar, y visionado del tráiler.
 // No guarda IP, cookies ni datos personales: solo cuántas veces se pulsa, por día, página y origen.
-//   POST (lo envía la web al pulsar):  p=/madrid/lamborghini/  a=1 (viene de Google Ads) / 0  k=wa | tel | tr_abre | tr_mitad | tr_completo | tr_descarga | chat | chat_res
+//   POST (lo envía la web al pulsar):  p=/madrid/lamborghini/  a=1 (viene de Google Ads) / 0  k=wa | tel | tr_abre | tr_mitad | tr_completo | tr_descarga | chat_abre | chat | chat_res
 //   Ver resultados:                    /contador-wa.php?ver=QNk1nV8AwccEtzZZ
 header('Cache-Control: no-store');
 $CLAVE = 'QNk1nV8AwccEtzZZ';
@@ -13,12 +13,13 @@ $FICHEROS = [
     'trailer_mitad'       => $dir . '/.contador-tr-mitad-millaprivada.json',
     'trailer_completo'    => $dir . '/.contador-tr-completo-millaprivada.json',
     'trailer_intento_descarga' => $dir . '/.contador-tr-descarga-millaprivada.json',
+    'chat_abierto'        => $dir . '/.contador-chat-abre-millaprivada.json',
     'chat_conversacion'   => $dir . '/.contador-chat-millaprivada.json',
     'chat_reserva'        => $dir . '/.contador-chat-reserva-millaprivada.json',
 ];
 $CLAVES_K = ['wa' => 'whatsapp', 'tel' => 'llamar', 'tr_abre' => 'trailer_empieza', 'tr_mitad' => 'trailer_mitad',
              'tr_completo' => 'trailer_completo', 'tr_descarga' => 'trailer_intento_descarga',
-             'chat' => 'chat_conversacion', 'chat_res' => 'chat_reserva'];
+             'chat_abre' => 'chat_abierto', 'chat' => 'chat_conversacion', 'chat_res' => 'chat_reserva'];
 
 if (($_GET['ver'] ?? '') === $CLAVE) {
     header('Content-Type: application/json; charset=utf-8');

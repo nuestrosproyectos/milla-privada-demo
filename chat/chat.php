@@ -69,7 +69,6 @@ $marcas[] = $ahora;
 
 $fGasto = $DATOS . '/gasto_' . date('Y-m-d') . '.json';
 $gastoHoy = (float)(@json_decode((string)@file_get_contents($fGasto), true)['usd'] ?? 0);
-if ($gastoHoy >= GASTO_DIA_USD) responder(['ok' => false, 'error' => 'tope'], 503);
 
 // ---------- Entrada ----------
 $mensaje = trim(mb_substr((string)($_POST['mensaje'] ?? ''), 0, MAX_MENSAJE));
@@ -79,14 +78,27 @@ $idioma = in_array($_POST['idioma'] ?? '', ['es', 'en', 'pt', 'de', 'fr'], true)
 $id = (string)($_POST['id'] ?? '');
 if (!preg_match('/^[a-f0-9]{32}$/', $id) || !is_file("$DATOS/c_$id.json")) {
     $id = bin2hex(random_bytes(16));
-    $conv = ['creado' => $ahora, 'pagina' => $pagina, 'idioma' => $idioma, 'turnos' => 0, 'reservas' => 0, 'mensajes' => []];
+    $conv = ['creado' => $ahora, 'pagina' => $pagina, 'idioma' => $idioma, 'turnos' => 0, 'reservas' => 0, 'mensajes' => [],
+             'ads' => ($_POST['ads'] ?? '') === '1'];
 } else {
     $conv = json_decode((string)file_get_contents("$DATOS/c_$id.json"), true);
 }
 if ($conv['turnos'] >= MAX_TURNOS) responder(['ok' => false, 'error' => 'largo', 'id' => $id], 429);
 
-// Limpieza ocasional de conversaciones antiguas
-if (random_int(1, 50) === 1) {
+// Registro legible para conversaciones.php: todo lo que escribe el cliente, aunque el chat no llegue a contestar
+function apuntar(array &$conv, string $quien, string $texto): void
+{
+    $conv['registro'][] = ['t' => time(), 'q' => $quien, 'x' => $texto];
+}
+apuntar($conv, 'cliente', $mensaje);
+if ($gastoHoy >= GASTO_DIA_USD) {
+    apuntar($conv, 'aviso', 'El chat no contestó: se había llegado al tope de gasto del día.');
+    @file_put_contents("$DATOS/c_$id.json", json_encode($conv, JSON_UNESCAPED_UNICODE), LOCK_EX);
+    responder(['ok' => false, 'error' => 'tope', 'id' => $id], 503);
+}
+
+// Limpieza de conversaciones antiguas cada vez que empieza una nueva
+if ($conv['turnos'] === 0) {
     foreach (array_merge(glob("$DATOS/c_*.json") ?: [], glob("$DATOS/gasto_*.json") ?: []) as $f) {
         if (filemtime($f) < $ahora - DIAS_GUARDADO * 86400) @unlink($f);
     }
@@ -289,8 +301,10 @@ if ($fallo !== null || trim($texto) === '') {
         // La solicitud sí salió: se cierra el turno para que la conversación siga siendo válida
         $conv['mensajes'][] = ['role' => 'assistant', 'content' => [['type' => 'text', 'text' => 'Solicitud enviada al equipo de reservas.']]];
     }
-    if ($conv['mensajes']) @file_put_contents("$DATOS/c_$id.json", json_encode($conv, JSON_UNESCAPED_UNICODE), LOCK_EX);
+    apuntar($conv, 'aviso', $accion ? 'Solicitud de reserva preparada, pero el chat no llegó a contestar.' : 'El chat no pudo contestar a este mensaje.');
+    @file_put_contents("$DATOS/c_$id.json", json_encode($conv, JSON_UNESCAPED_UNICODE), LOCK_EX);
     responder(['ok' => false, 'error' => $fallo ?? 'vacio', 'id' => $id, 'acciones' => $accion ? [$accion] : [], 'reserva' => (bool)$accion], 502);
 }
+apuntar($conv, 'chat', trim($texto));
 @file_put_contents("$DATOS/c_$id.json", json_encode($conv, JSON_UNESCAPED_UNICODE), LOCK_EX);
 responder(['ok' => true, 'id' => $id, 'texto' => trim($texto), 'acciones' => $accion ? [$accion] : [], 'reserva' => (bool)$accion]);

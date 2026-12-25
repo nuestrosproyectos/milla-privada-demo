@@ -52,9 +52,10 @@
   function guardar(o) { try { sessionStorage.setItem(K, JSON.stringify(o)); } catch (e) {} }
   function deAnuncio() { try { var t = +localStorage.getItem('mp_ads'); return !!t && Date.now() - t < 30 * 864e5; } catch (e) { return false; } }
   function contar(k) {
-    try { var f = new FormData(); f.append('p', location.pathname); f.append('a', deAnuncio() ? '1' : '0'); f.append('k', k);
+    // Los toques en WhatsApp ya los apunta la propia página en el contador: aquí solo se avisa a Google
+    if (k !== 'wa') try { var f = new FormData(); f.append('p', location.pathname); f.append('a', deAnuncio() ? '1' : '0'); f.append('k', k);
       navigator.sendBeacon ? navigator.sendBeacon('/contador-wa.php', f) : fetch('/contador-wa.php', { method: 'POST', body: f }); } catch (e) {}
-    try { (window.dataLayer = window.dataLayer || []).push({ event: k === 'chat' ? 'chat_conversacion' : 'chat_reserva', chat_origen: deAnuncio() ? 'anuncio' : 'web' }); } catch (e) {}
+    try { (window.dataLayer = window.dataLayer || []).push({ event: { chat_abre: 'chat_abierto', chat: 'chat_conversacion', chat_res: 'chat_reserva', wa: 'chat_whatsapp' }[k], chat_origen: deAnuncio() ? 'anuncio' : 'web' }); } catch (e) {}
   }
 
   function iniciar() {
@@ -160,7 +161,7 @@
       if (!st.contado) { st.contado = 1; contar('chat'); }
       burbuja('yo', esc(txt)); anotar({ r: 'u', t: txt });
       var e = burbuja('el esc', T.esc);
-      var f = new URLSearchParams(); f.append('mensaje', txt); f.append('pagina', location.pathname); f.append('idioma', L);
+      var f = new URLSearchParams(); f.append('mensaje', txt); f.append('pagina', location.pathname); f.append('idioma', L); f.append('ads', deAnuncio() ? '1' : '0');
       if (st.id) f.append('id', st.id);
       fetch('/chat/chat.php', { method: 'POST', body: f, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
         .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'red' }; }); })
@@ -190,7 +191,9 @@
       st.abierto = 0; guardar(st); p.classList.remove('v'); b.style.visibility = ''; b.setAttribute('aria-expanded', 'false');
       document.documentElement.style.overflow = ''; b.focus();
     }
-    b.addEventListener('click', abrir); tz.addEventListener('click', abrir);
+    // Solo se cuenta cuando lo pulsa el cliente, no cuando se reabre solo al cambiar de página
+    function pulsar() { contar('chat_abre'); abrir(); }
+    b.addEventListener('click', pulsar); tz.addEventListener('click', pulsar);
     p.querySelector('.mpc-x').addEventListener('click', cerrar);
     p.querySelector('.mpc-n').addEventListener('click', function () { st = { abierto: 1, contado: st.contado }; guardar(st); pintar(); ta.focus(); });
     p.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') cerrar(); });
